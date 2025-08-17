@@ -1,0 +1,64 @@
+
+{
+  "name": "objectifs",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["titre", "description", "budget_total", "budget_actuel", "statut", "createdAt"],
+        "properties": {
+          "titre": {
+            "bsonType": "string",
+            "description": "Titre de l'objectif"
+          },
+          "description": {
+            "bsonType": "string",
+            "description": "Description détaillée de l'objectif"
+          },
+          "budget_total": {
+            "bsonType": "number",
+            "minimum": 0,
+            "description": "Budget total nécessaire"
+          },
+          "budget_actuel": {
+            "bsonType": "number",
+            "minimum": 0,
+            "description": "Montant actuellement économisé"
+          },
+          "statut": {
+            "bsonType": "string",
+            "enum": ["en_cours", "termine", "suspendu"],
+            "description": "Statut de l'objectif"
+          },
+          "priorite": {
+            "bsonType": "string",
+            "enum": ["basse", "moyenne", "haute"],
+            "description": "Niveau de priorité"
+          },
+          "date_limite": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Date limite pour atteindre l'objectif"
+          },
+          "creator": {
+            "bsonType": "string",
+            "description": "Créateur de l'objectif"
+          },
+          "createdAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Date de création ISO 8601"
+          },
+          "updatedAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Date de mise à jour ISO 8601"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}

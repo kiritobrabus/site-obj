@@ -1,0 +1,58 @@
+
+{
+  "name": "taches",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["objectif_id", "titre", "statut", "createdAt"],
+        "properties": {
+          "objectif_id": {
+            "bsonType": "string",
+            "description": "ID de l'objectif parent"
+          },
+          "titre": {
+            "bsonType": "string",
+            "description": "Titre de la tâche"
+          },
+          "description": {
+            "bsonType": "string",
+            "description": "Description de la tâche"
+          },
+          "statut": {
+            "bsonType": "string",
+            "enum": ["a_faire", "en_cours", "termine"],
+            "description": "Statut de la tâche"
+          },
+          "priorite": {
+            "bsonType": "string",
+            "enum": ["basse", "moyenne", "haute"],
+            "description": "Priorité de la tâche"
+          },
+          "date_echeance": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Date d'échéance de la tâche"
+          },
+          "creator": {
+            "bsonType": "string",
+            "description": "Créateur de la tâche"
+          },
+          "createdAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Date de création ISO 8601"
+          },
+          "updatedAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Date de mise à jour ISO 8601"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}

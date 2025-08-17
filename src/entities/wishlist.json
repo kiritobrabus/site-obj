@@ -1,0 +1,66 @@
+
+{
+  "name": "wishlist",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["nom", "prix", "priorite", "statut", "createdAt"],
+        "properties": {
+          "nom": {
+            "bsonType": "string",
+            "description": "Nom de l'article souhaité"
+          },
+          "description": {
+            "bsonType": "string",
+            "description": "Description de l'article"
+          },
+          "prix": {
+            "bsonType": "number",
+            "minimum": 0,
+            "description": "Prix de l'article"
+          },
+          "lien": {
+            "bsonType": "string",
+            "description": "Lien vers l'article"
+          },
+          "image": {
+            "bsonType": "string",
+            "description": "URL de l'image de l'article"
+          },
+          "priorite": {
+            "bsonType": "string",
+            "enum": ["basse", "moyenne", "haute"],
+            "description": "Niveau de priorité"
+          },
+          "statut": {
+            "bsonType": "string",
+            "enum": ["souhaite", "achete", "abandonne"],
+            "description": "Statut de l'article"
+          },
+          "categorie": {
+            "bsonType": "string",
+            "description": "Catégorie de l'article"
+          },
+          "creator": {
+            "bsonType": "string",
+            "description": "Créateur de l'entrée wishlist"
+          },
+          "createdAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Date de création ISO 8601"
+          },
+          "updatedAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Date de mise à jour ISO 8601"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}
